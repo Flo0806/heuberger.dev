@@ -23,34 +23,49 @@ interface NpmDownloadsPoint {
   downloads: number;
 }
 
-const REQUEST = { headers: { 'User-Agent': 'heuberger.dev' }, timeout: 5000 };
-
 /**
  * On a cold cache the homepage SSR, /cv.md and /llms.txt wait for this
- * handler, so the whole run gets a hard ceiling. Past it the run fails like
- * any other error: the cache keeps its last complete entry and callers
- * render without the figures.
+ * handler, so the whole run gets a hard ceiling. When it is spent, requests in
+ * flight are aborted and no new ones start; the run fails like any other
+ * error, the cache keeps its last complete entry and callers render without
+ * the figures.
  */
 const BUDGET_MS = 20_000;
+const REQUEST_TIMEOUT_MS = 5000;
+const ATTEMPTS = 3;
+const RETRY_DELAY_MS = 1000;
 
-function withinBudget<T>(work: Promise<T>) {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error('npm stats exceeded their time budget')), BUDGET_MS);
-  });
-  return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
+/**
+ * One npm call with its own timeout per attempt. Retried here rather than by
+ * ofetch: ofetch drops `timeout` once a `signal` is passed, and its retries
+ * would reuse a signal that has already fired.
+ */
+async function npmGet<T>(url: string, budget: AbortSignal, query?: Record<string, unknown>) {
+  for (let attempt = 1; ; attempt++) {
+    budget.throwIfAborted();
+    try {
+      return await $fetch<T>(url, {
+        query,
+        headers: { 'User-Agent': 'heuberger.dev' },
+        retry: false,
+        signal: AbortSignal.any([budget, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+      });
+    } catch (error) {
+      if (attempt >= ATTEMPTS || budget.aborted) throw error;
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    }
+  }
 }
 
 /**
  * One request per package: the bulk endpoint does not accept scoped names
  * (@jasy/pdf, ...), which are most of the list.
  */
-function lastMonthDownloads(name: string) {
-  return $fetch<NpmDownloadsPoint>(`https://api.npmjs.org/downloads/point/last-month/${name}`, {
-    ...REQUEST,
-    retry: 2,
-    retryDelay: 1000,
-  }).then((point) => point.downloads);
+function lastMonthDownloads(name: string, budget: AbortSignal) {
+  return npmGet<NpmDownloadsPoint>(
+    `https://api.npmjs.org/downloads/point/last-month/${name}`,
+    budget,
+  ).then((point) => point.downloads);
 }
 
 /**
@@ -59,32 +74,34 @@ function lastMonthDownloads(name: string) {
  * cache then keeps serving the last complete result instead of caching a sum
  * with holes in it for six hours.
  */
-async function downloadsByPackage(packages: string[]) {
+async function downloadsByPackage(packages: string[], budget: AbortSignal) {
   const BATCH = 4;
   const counts: number[] = [];
   for (let i = 0; i < packages.length; i += BATCH) {
-    counts.push(...(await Promise.all(packages.slice(i, i + BATCH).map(lastMonthDownloads))));
+    budget.throwIfAborted();
+    const batch = packages.slice(i, i + BATCH);
+    counts.push(...(await Promise.all(batch.map((name) => lastMonthDownloads(name, budget)))));
   }
   return counts;
 }
 
-async function collect() {
+async function collect(budget: AbortSignal) {
   // A failed search throws on purpose, like a failed download lookup: an empty
   // answer here would replace the last complete entry for six hours.
-  const result = await $fetch<NpmSearchResponse>('https://registry.npmjs.org/-/v1/search', {
-    ...REQUEST,
-    query: { text: `maintainer:${MAINTAINER}`, size: PAGE_SIZE },
+  const result = await npmGet<NpmSearchResponse>('https://registry.npmjs.org/-/v1/search', budget, {
+    text: `maintainer:${MAINTAINER}`,
+    size: PAGE_SIZE,
   });
 
   const packages = result.objects.map((entry) => entry.package.name).sort();
-  const counts = await downloadsByPackage(packages);
+  const counts = await downloadsByPackage(packages, budget);
   const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]));
   const totalDownloads = counts.reduce((sum, count) => sum + count, 0);
 
   return { count: packages.length, packages, downloads, totalDownloads };
 }
 
-export default defineCachedEventHandler(() => withinBudget(collect()), {
+export default defineCachedEventHandler(() => collect(AbortSignal.timeout(BUDGET_MS)), {
   // Publishing is not a per-minute event, so this is cached hard.
   maxAge: 60 * 60 * 6,
   // A whole day of stale-while-revalidate: yesterday's number beats none.
