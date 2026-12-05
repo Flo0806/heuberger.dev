@@ -38,6 +38,14 @@ export interface CvEntry {
   tags?: string[];
   /** Marks the career pivot - rendered across both lanes. */
   pivot?: boolean;
+  /** Why this role ended - stated up front, so nobody has to guess. */
+  reason?: string;
+}
+
+export interface CvPrinciple {
+  title: string;
+  text: string;
+  icon: string;
 }
 
 export interface CvProject {
@@ -80,6 +88,7 @@ export interface CvData {
   summary: string[];
   facts: CvFact[];
   awards: { title: string; org: string; date: string; description: string; href: string }[];
+  principles: CvPrinciple[];
   entries: CvEntry[];
   projects: CvProject[];
   skills: CvSkillGroup[];
