@@ -8,7 +8,6 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "rebuild": "pnpm rebuild better-sqlite3",
     "lint": "oxlint",
     "typecheck": "nuxt typecheck",
     "lint:fix": "oxlint --fix",
@@ -16,12 +15,9 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
-    "@nuxt/test-utils": "4.4.0",
     "@nuxt/ui": "4.13.1",
     "@nuxtjs/i18n": "^10.8.0",
-    "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
