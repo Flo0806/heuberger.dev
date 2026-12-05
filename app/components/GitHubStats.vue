@@ -13,7 +13,8 @@ const figures = computed(() =>
     {
       key: 'nuxtPrs',
       value: stats.value.mergedNuxtPrs,
-      href: 'https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AFlo0806+org%3Anuxt',
+      // The search page, not /pulls: that is a signed-in dashboard and sends visitors to a login.
+      href: 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3AFlo0806+org%3Anuxt&type=pullrequests',
     },
     { key: 'downloads', value: npmStats.value.totalDownloads, href: socials.npm },
   ].filter((figure) => figure.value > 0),

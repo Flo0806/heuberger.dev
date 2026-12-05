@@ -23,15 +23,33 @@ interface NpmDownloadsPoint {
   downloads: number;
 }
 
+const REQUEST = { headers: { 'User-Agent': 'heuberger.dev' }, timeout: 5000 };
+
+/**
+ * On a cold cache the homepage SSR, /cv.md and /llms.txt wait for this
+ * handler, so the whole run gets a hard ceiling. Past it the run fails like
+ * any other error: the cache keeps its last complete entry and callers
+ * render without the figures.
+ */
+const BUDGET_MS = 20_000;
+
+function withinBudget<T>(work: Promise<T>) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('npm stats exceeded their time budget')), BUDGET_MS);
+  });
+  return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
+}
+
 /**
  * One request per package: the bulk endpoint does not accept scoped names
  * (@jasy/pdf, ...), which are most of the list.
  */
 function lastMonthDownloads(name: string) {
   return $fetch<NpmDownloadsPoint>(`https://api.npmjs.org/downloads/point/last-month/${name}`, {
-    headers: { 'User-Agent': 'heuberger.dev' },
-    retry: 3,
-    retryDelay: 2000,
+    ...REQUEST,
+    retry: 2,
+    retryDelay: 1000,
   }).then((point) => point.downloads);
 }
 
@@ -50,27 +68,26 @@ async function downloadsByPackage(packages: string[]) {
   return counts;
 }
 
-export default defineCachedEventHandler(
-  async () => {
-    const result = await $fetch<NpmSearchResponse>('https://registry.npmjs.org/-/v1/search', {
-      query: { text: `maintainer:${MAINTAINER}`, size: PAGE_SIZE },
-      headers: { 'User-Agent': 'heuberger.dev' },
-    }).catch(() => null);
+async function collect() {
+  // A failed search throws on purpose, like a failed download lookup: an empty
+  // answer here would replace the last complete entry for six hours.
+  const result = await $fetch<NpmSearchResponse>('https://registry.npmjs.org/-/v1/search', {
+    ...REQUEST,
+    query: { text: `maintainer:${MAINTAINER}`, size: PAGE_SIZE },
+  });
 
-    if (!result) return { count: 0, packages: [], downloads: {}, totalDownloads: 0 };
+  const packages = result.objects.map((entry) => entry.package.name).sort();
+  const counts = await downloadsByPackage(packages);
+  const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]));
+  const totalDownloads = counts.reduce((sum, count) => sum + count, 0);
 
-    const packages = result.objects.map((entry) => entry.package.name).sort();
-    const counts = await downloadsByPackage(packages);
-    const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]));
-    const totalDownloads = counts.reduce((sum, count) => sum + count, 0);
+  return { count: packages.length, packages, downloads, totalDownloads };
+}
 
-    return { count: packages.length, packages, downloads, totalDownloads };
-  },
-  {
-    // Publishing is not a per-minute event, so this is cached hard.
-    maxAge: 60 * 60 * 6,
-    // A whole day of stale-while-revalidate: yesterday's number beats none.
-    staleMaxAge: 60 * 60 * 24,
-    name: 'npm-stats-downloads',
-  },
-);
+export default defineCachedEventHandler(() => withinBudget(collect()), {
+  // Publishing is not a per-minute event, so this is cached hard.
+  maxAge: 60 * 60 * 6,
+  // A whole day of stale-while-revalidate: yesterday's number beats none.
+  staleMaxAge: 60 * 60 * 24,
+  name: 'npm-stats-downloads',
+});

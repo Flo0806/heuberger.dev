@@ -20,6 +20,9 @@ const FEATURED_REPOS = [
   'Flo0806/nuxt-pigeon',
 ];
 
+/** The hero awaits this during SSR; a hanging GitHub call must not hold the page. */
+const TIMEOUT_MS = 5000;
+
 /** Merged pull requests into the nuxt org - the proof behind "Nuxt contributor". */
 const NUXT_PRS_QUERY = 'is:pr is:merged author:Flo0806 org:nuxt';
 
@@ -33,12 +36,16 @@ export default defineCachedEventHandler(
     };
 
     const repoPromises = FEATURED_REPOS.map((repo) =>
-      $fetch<GitHubRepo>(`https://api.github.com/repos/${repo}`, { headers }).catch(() => null),
+      $fetch<GitHubRepo>(`https://api.github.com/repos/${repo}`, {
+        headers,
+        timeout: TIMEOUT_MS,
+      }).catch(() => null),
     );
 
     // Only the count is needed, so one result per page keeps the response tiny.
     const nuxtPrsPromise = $fetch<{ total_count: number }>('https://api.github.com/search/issues', {
       headers,
+      timeout: TIMEOUT_MS,
       query: { q: NUXT_PRS_QUERY, per_page: 1 },
     })
       .then((result) => result.total_count)
