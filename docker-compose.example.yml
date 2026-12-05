@@ -4,7 +4,7 @@ services:
     container_name: heuberger-dev
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - NUXT_GITHUB_TOKEN=${NUXT_GITHUB_TOKEN}
     volumes:

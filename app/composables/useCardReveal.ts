@@ -12,9 +12,9 @@
  */
 
 /** Nothing may stay hidden. If anything went wrong, show everything. */
-const SAFETY_NET_MS = 2500
+const SAFETY_NET_MS = 2500;
 
-const IN_CLASS = 'card-in'
+const IN_CLASS = 'card-in';
 
 /**
  * Released just *before* a card reaches the viewport, not after.
@@ -25,65 +25,63 @@ const IN_CLASS = 'card-in'
  * dead band where a card was plainly on screen and still counted as outside,
  * so stopping the scroll there left it blank.
  */
-const ROOT_MARGIN = '0px 0px 10% 0px'
+const ROOT_MARGIN = '0px 0px 10% 0px';
 
 /** Sideways scatter before settling, in px — assembling, not thrown in. */
-const SCATTER_X = 14
+const SCATTER_X = 14;
 /** Tilt before settling, in degrees. Beyond ~3 the text visibly shears. */
-const SCATTER_ROT = 2.4
+const SCATTER_ROT = 2.4;
 /** Random start offset so cards in one row never move in lockstep. */
-const JITTER_MS = 90
+const JITTER_MS = 90;
 
 /**
  * Seeded from the card's index rather than Math.random(), so a card keeps its
  * scatter across HMR reloads and the layout does not reshuffle while styling.
  */
 const seeded = (index: number, salt: number) => {
-  const value = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453
-  return value - Math.floor(value)
-}
+  const value = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
+  return value - Math.floor(value);
+};
 
 export function useCardReveal() {
-  let observer: IntersectionObserver | undefined
-  let safetyNet: ReturnType<typeof setTimeout> | undefined
-  let stopScrollWatch: (() => void) | undefined
+  let observer: IntersectionObserver | undefined;
+  let safetyNet: ReturnType<typeof setTimeout> | undefined;
+  let stopScrollWatch: (() => void) | undefined;
 
   onMounted(() => {
-    const cards = Array.from(
-      document.querySelectorAll<HTMLElement>('main section .glass')
-    )
-    if (!cards.length) return
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('main section .glass'));
+    if (!cards.length) return;
 
     cards.forEach((card, index) => {
-      const x = (seeded(index, 1) * 2 - 1) * SCATTER_X
-      const rot = (seeded(index, 2) * 2 - 1) * SCATTER_ROT
-      card.style.setProperty('--card-from-x', `${x.toFixed(1)}px`)
-      card.style.setProperty('--card-from-rot', `${rot.toFixed(2)}deg`)
-      card.style.setProperty('--card-delay', `${Math.round(seeded(index, 3) * JITTER_MS)}ms`)
-    })
+      const x = (seeded(index, 1) * 2 - 1) * SCATTER_X;
+      const rot = (seeded(index, 2) * 2 - 1) * SCATTER_ROT;
+      card.style.setProperty('--card-from-x', `${x.toFixed(1)}px`);
+      card.style.setProperty('--card-from-rot', `${rot.toFixed(2)}deg`);
+      card.style.setProperty('--card-delay', `${Math.round(seeded(index, 3) * JITTER_MS)}ms`);
+    });
 
     const reveal = (card: HTMLElement) => {
-      card.classList.add(IN_CLASS)
-      observer?.unobserve(card)
-    }
+      card.classList.add(IN_CLASS);
+      observer?.unobserve(card);
+    };
 
-    const pending = () => cards.filter(card => !card.classList.contains(IN_CLASS))
+    const pending = () => cards.filter((card) => !card.classList.contains(IN_CLASS));
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cards.forEach(reveal)
-      return
+      cards.forEach(reveal);
+      return;
     }
 
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) reveal(entry.target as HTMLElement)
+          if (entry.isIntersecting) reveal(entry.target as HTMLElement);
         }
       },
-      { rootMargin: ROOT_MARGIN, threshold: 0 }
-    )
+      { rootMargin: ROOT_MARGIN, threshold: 0 },
+    );
 
-    cards.forEach(card => observer?.observe(card))
+    cards.forEach((card) => observer?.observe(card));
 
     /**
      * Second line of defence: anything on screen once a scroll settles gets
@@ -91,44 +89,44 @@ export function useCardReveal() {
      * the reader is a bug; revealing one a moment early is not. Detaches itself
      * as soon as every card is out, so it costs nothing for the rest of the visit.
      */
-    let frame = 0
+    let frame = 0;
     const onScroll = () => {
-      if (frame) return
+      if (frame) return;
       frame = requestAnimationFrame(() => {
-        frame = 0
-        const waiting = pending()
+        frame = 0;
+        const waiting = pending();
         if (!waiting.length) {
-          stopScrollWatch?.()
-          return
+          stopScrollWatch?.();
+          return;
         }
         waiting
           .filter((card) => {
-            const rect = card.getBoundingClientRect()
-            return rect.top < window.innerHeight && rect.bottom > 0
+            const rect = card.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
           })
-          .forEach(reveal)
-      })
-    }
+          .forEach(reveal);
+      });
+    };
 
     stopScrollWatch = () => {
-      window.removeEventListener('scroll', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-      frame = 0
-      stopScrollWatch = undefined
-    }
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      stopScrollWatch = undefined;
+    };
 
-    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     safetyNet = setTimeout(() => {
       pending()
-        .filter(card => card.getBoundingClientRect().top < window.innerHeight)
-        .forEach(reveal)
-    }, SAFETY_NET_MS)
-  })
+        .filter((card) => card.getBoundingClientRect().top < window.innerHeight)
+        .forEach(reveal);
+    }, SAFETY_NET_MS);
+  });
 
   onBeforeUnmount(() => {
-    observer?.disconnect()
-    stopScrollWatch?.()
-    if (safetyNet) clearTimeout(safetyNet)
-  })
+    observer?.disconnect();
+    stopScrollWatch?.();
+    if (safetyNet) clearTimeout(safetyNet);
+  });
 }

@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  modules: ['@nuxt/content', '@nuxt/image', '@nuxt/test-utils', '@nuxt/ui', '@nuxtjs/i18n'],
+  modules: ['@nuxt/image', '@nuxt/ui', '@nuxtjs/i18n'],
 
   css: ['~/assets/css/main.css'],
 
@@ -21,6 +21,8 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
     ],
     defaultLocale: 'de',
+    // Needed for absolute alternate/og URLs; i18n warns on every request without it.
+    baseUrl: 'https://heuberger.dev',
     langDir: '../i18n/locales',
     strategy: 'no_prefix',
     detectBrowserLanguage: {

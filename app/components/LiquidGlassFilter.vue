@@ -12,11 +12,7 @@
 </script>
 
 <template>
-  <svg
-    class="liquid-defs"
-    aria-hidden="true"
-    focusable="false"
-  >
+  <svg class="liquid-defs" aria-hidden="true" focusable="false">
     <filter
       id="liquid-glass"
       x="-25%"

@@ -1,13 +1,14 @@
 <script setup lang="ts">
-const { t, locale } = useI18n()
-const route = useRoute()
+const { t, locale } = useI18n();
+const route = useRoute();
+const appConfig = useAppConfig();
 
 const emit = defineEmits<{
-  toggleLocale: []
-}>()
+  toggleLocale: [];
+}>();
 
-const isScrolled = ref(false)
-const isMobileMenuOpen = ref(false)
+const isScrolled = ref(false);
+const isMobileMenuOpen = ref(false);
 
 const navItems = computed(() => [
   { key: 'about', href: '#about' },
@@ -16,39 +17,39 @@ const navItems = computed(() => [
   { key: 'uses', href: '#uses' },
   { key: 'hardware', href: '#hardware' },
   { key: 'cv', href: '/cv' },
-  { key: 'contact', href: '#contact' }
-])
+  { key: 'contact', href: '#contact' },
+]);
 
 onMounted(() => {
-  handleScroll() // Check initial scroll position
-  window.addEventListener('scroll', handleScroll)
-})
+  handleScroll(); // Check initial scroll position
+  window.addEventListener('scroll', handleScroll);
+});
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
+  window.removeEventListener('scroll', handleScroll);
+});
 
 const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50
-}
+  isScrolled.value = window.scrollY > 50;
+};
 
 const scrollTo = (href: string) => {
-  isMobileMenuOpen.value = false
+  isMobileMenuOpen.value = false;
   // Route links, and section anchors while on another page: let the router
   // take it, the target section is not in the DOM here.
   if (!href.startsWith('#')) {
-    navigateTo(href)
-    return
+    navigateTo(href);
+    return;
   }
   if (route.path !== '/') {
-    navigateTo({ path: '/', hash: href })
-    return
+    navigateTo({ path: '/', hash: href });
+    return;
   }
-  const el = document.querySelector(href)
+  const el = document.querySelector(href);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: 'smooth' });
   }
-}
+};
 </script>
 
 <template>
@@ -63,11 +64,7 @@ const scrollTo = (href: string) => {
         class="inline-flex flex-row items-center gap-2"
         @click.prevent="scrollTo('#hero')"
       >
-        <img
-          src="/img/logo.png"
-          alt="Florian Heuberger"
-          class="h-8 w-auto shrink-0"
-        >
+        <img src="/img/logo.png" alt="Florian Heuberger" class="h-8 w-auto shrink-0" />
         <span class="hidden lg:flex text-lg font-semibold whitespace-nowrap">
           <span class="text-white">heuberger</span><span class="text-[#00DC82]">.dev</span>
         </span>
@@ -90,7 +87,7 @@ const scrollTo = (href: string) => {
       <div class="flex items-center gap-2">
         <!-- Bluesky -->
         <UButton
-          to="https://bsky.app/profile/flo-heuberger.bsky.social"
+          :to="appConfig.site.socials.bluesky"
           target="_blank"
           variant="ghost"
           color="neutral"
@@ -98,15 +95,12 @@ const scrollTo = (href: string) => {
           :padded="false"
           class="w-9 h-9"
         >
-          <UIcon
-            name="i-simple-icons-bluesky"
-            class="w-5 h-5"
-          />
+          <UIcon name="i-simple-icons-bluesky" class="w-5 h-5" />
         </UButton>
 
         <!-- LinkedIn -->
         <UButton
-          to="https://www.linkedin.com/in/florian-heuberger-93700b166/"
+          :to="appConfig.site.socials.linkedin"
           target="_blank"
           variant="ghost"
           color="neutral"
@@ -114,10 +108,7 @@ const scrollTo = (href: string) => {
           :padded="false"
           class="w-9 h-9"
         >
-          <UIcon
-            name="i-simple-icons-linkedin"
-            class="w-5 h-5"
-          />
+          <UIcon name="i-simple-icons-linkedin" class="w-5 h-5" />
         </UButton>
 
         <!-- Language Toggle -->
@@ -135,10 +126,7 @@ const scrollTo = (href: string) => {
               class="w-5 h-5"
             />
             <template #fallback>
-              <UIcon
-                name="i-heroicons-language"
-                class="w-5 h-5"
-              />
+              <UIcon name="i-heroicons-language" class="w-5 h-5" />
             </template>
           </ClientOnly>
         </UButton>
@@ -172,10 +160,7 @@ const scrollTo = (href: string) => {
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-2"
     >
-      <nav
-        v-if="isMobileMenuOpen"
-        class="md:hidden glass mt-2 mx-4 rounded-xl p-4"
-      >
+      <nav v-if="isMobileMenuOpen" class="md:hidden glass mt-2 mx-4 rounded-xl p-4">
         <a
           v-for="item in navItems"
           :key="item.key"

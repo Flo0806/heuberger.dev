@@ -84,39 +84,102 @@ export function useSiteSeo() {
     twitterImageAlt: () => t('seo.imageAlt'),
   });
 
-  // Person schema. `knowsAbout` is the machine-readable version of the topic
-  // list and feeds entity understanding, unlike the keywords meta tag.
+  // One linked graph instead of a lone Person: the stable @ids let crawlers
+  // and LLMs tie the person to FH SoftDev and Ährwerk as entities, and let
+  // /cv extend the same Person instead of describing a second one.
+  // `knowsAbout` is the machine-readable topic list, unlike the keywords tag.
+  const ids = schemaIds(site.url);
+  const { company, product } = site;
+
   useHead(() => ({
     script: [
       {
+        key: 'site-jsonld',
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: site.name,
-          url: site.url,
-          image: ogImage.value,
-          jobTitle: t('hero.title'),
-          description: t('seo.description'),
-          sameAs: Object.values(site.socials),
-          knowsAbout: [
-            'Nuxt',
-            'Vue.js',
-            'TypeScript',
-            'Node.js',
-            'ZUGFeRD',
-            'XRechnung',
-            'Factur-X',
-            'EN 16931',
-            'E-Rechnung',
-            'PDF generation',
-            'jasy',
-            'Nuxtathon',
-            'Nuxt Modules',
-            'Fullstack Development',
+          '@graph': [
+            {
+              '@type': 'WebSite',
+              '@id': ids.website,
+              url: site.url,
+              name: site.name,
+              inLanguage: ['de', 'en'],
+              publisher: { '@id': ids.person },
+            },
+            {
+              '@type': 'Organization',
+              '@id': ids.company,
+              name: company.name,
+              legalName: company.legalName,
+              url: company.url,
+              foundingDate: company.foundingDate,
+              founder: { '@id': ids.person },
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: company.locality,
+                addressRegion: 'Bayern',
+                addressCountry: 'DE',
+              },
+            },
+            {
+              '@type': 'SoftwareApplication',
+              '@id': ids.product,
+              name: product.name,
+              url: product.url,
+              description: t('company.product.schema'),
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web',
+              inLanguage: 'de',
+              creator: { '@id': ids.person },
+              publisher: { '@id': ids.company },
+            },
+            personNode(),
           ],
         }),
       },
     ],
   }));
+
+  function personNode() {
+    return {
+      '@type': 'Person',
+      '@id': ids.person,
+      name: site.name,
+      url: site.url,
+      image: new URL('/img/profile.webp', site.url).href,
+      jobTitle: t('hero.title'),
+      description: t('seo.description'),
+      sameAs: Object.values(site.socials),
+      worksFor: { '@id': ids.company },
+      knowsAbout: [
+        'Nuxt',
+        'Vue.js',
+        'TypeScript',
+        'Node.js',
+        'ZUGFeRD',
+        'XRechnung',
+        'Factur-X',
+        'EN 16931',
+        'E-Rechnung',
+        'PDF generation',
+        'jasy',
+        'Nuxtathon',
+        'Nuxt Modules',
+        'Fullstack Development',
+        'Bakery software',
+        'Bakery production planning',
+      ],
+    };
+  }
+}
+
+/** Stable JSON-LD node ids, shared with /cv so both pages describe one graph. */
+export function schemaIds(siteUrl: string) {
+  return {
+    website: `${siteUrl}/#website`,
+    person: `${siteUrl}/#person`,
+    company: `${siteUrl}/#fh-softdev`,
+    product: `${siteUrl}/#aehrwerk`,
+  };
 }

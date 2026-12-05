@@ -12,12 +12,12 @@ const { data: npmStats } = useNpmStats();
 const PACKAGE_COUNT_FALLBACK = 20;
 
 const facts = computed(() => [
-  { key: "experience", value: `${new Date().getFullYear() - 2000}+`, icon: "i-heroicons-clock" },
-  { key: "projects", value: "55+", icon: "i-heroicons-rocket-launch" },
+  { key: 'experience', value: `${new Date().getFullYear() - 2000}+`, icon: 'i-heroicons-clock' },
+  { key: 'projects', value: '55+', icon: 'i-heroicons-rocket-launch' },
   {
-    key: "opensource",
+    key: 'opensource',
     value: `${npmStats.value?.count || PACKAGE_COUNT_FALLBACK}`,
-    icon: "i-heroicons-code-bracket",
+    icon: 'i-heroicons-code-bracket',
   },
 ]);
 </script>
@@ -29,9 +29,9 @@ const facts = computed(() => [
         <!-- Section Header -->
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold mb-4">
-            <span class="gradient-text">{{ t("about.title") }}</span>
+            <span class="gradient-text">{{ t('about.title') }}</span>
           </h2>
-          <p class="text-xl text-zinc-600 dark:text-zinc-400">{{ t("about.intro") }}</p>
+          <p class="text-xl text-zinc-600 dark:text-zinc-400">{{ t('about.intro') }}</p>
         </div>
 
         <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -49,7 +49,9 @@ const facts = computed(() => [
                   class="relative rounded-full overflow-hidden border-4 border-orange-500/20 shadow-2xl shadow-orange-500/20"
                 >
                   <img
-                    src="/img/profile.jpeg"
+                    src="/img/profile.webp"
+                    width="768"
+                    height="768"
                     alt="Florian Heuberger"
                     class="w-full h-full object-cover"
                   />
@@ -68,7 +70,7 @@ const facts = computed(() => [
           <!-- Content -->
           <div>
             <p class="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed mb-8">
-              {{ t("about.description") }}
+              {{ t('about.description') }}
             </p>
 
             <!-- Facts -->

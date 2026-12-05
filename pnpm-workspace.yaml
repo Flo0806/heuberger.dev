@@ -1,7 +1,9 @@
 allowBuilds:
   '@parcel/watcher': true
-  better-sqlite3: true
   esbuild: true
   sharp: true
   unrs-resolver: true
   vue-demi: true
+  # Pulled in only as an optional peer of @nuxt/ui via @nuxt/content, which
+  # this site does not register. Its native build is never loaded.
+  better-sqlite3: false

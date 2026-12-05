@@ -7,7 +7,7 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 # Copy package files. pnpm-workspace.yaml carries `allowBuilds` - without it
-# pnpm refuses to run the native build scripts (better-sqlite3, sharp, esbuild)
+# pnpm refuses to run the native build scripts (sharp, esbuild)
 # and exits with ERR_PNPM_IGNORED_BUILDS.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 

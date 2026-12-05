@@ -33,8 +33,21 @@ export default defineAppConfig({
     ogImage: '/img/og-image.jpg',
     socials: {
       github: 'https://github.com/Flo0806',
-      linkedin: 'https://www.linkedin.com/in/florian-heuberger-93700b166/',
+      linkedin: 'https://www.linkedin.com/in/flo-heuberger/',
+      bluesky: 'https://bsky.app/profile/flo-heuberger.bsky.social',
+      npm: 'https://www.npmjs.com/~flogersoft',
     },
     email: 'fh@flogersoft.de',
+    company: {
+      name: 'FH SoftDev',
+      legalName: 'FH SoftDev (Florian Heuberger Software Development)',
+      url: 'https://fh-softdev.de',
+      foundingDate: '2016',
+      locality: 'Freihung',
+    },
+    product: {
+      name: 'Ährwerk',
+      url: 'https://aehrwerk.de',
+    },
   },
 });

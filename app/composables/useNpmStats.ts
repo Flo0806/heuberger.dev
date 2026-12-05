@@ -8,13 +8,16 @@
  * at most a handful of times a day no matter how much traffic arrives.
  */
 export interface NpmStats {
-  count: number
-  packages: string[]
+  count: number;
+  packages: string[];
+  /** Last-month downloads by package name. */
+  downloads: Record<string, number>;
+  totalDownloads: number;
 }
 
 export function useNpmStats() {
   return useFetch<NpmStats>('/api/npm-stats', {
     key: 'npm-stats',
-    default: (): NpmStats => ({ count: 0, packages: [] })
-  })
+    default: (): NpmStats => ({ count: 0, packages: [], downloads: {}, totalDownloads: 0 }),
+  });
 }

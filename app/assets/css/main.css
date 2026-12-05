@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
+@import 'tailwindcss';
+@import '@nuxt/ui';
 
 /* ==========================================================================
    Colour concept "cold hall, warm signal"
@@ -91,9 +91,7 @@
   /* Rim highlight - the bright edge that sells the refraction. */
   --glass-rim-hi: rgb(255 255 255 / 1);
   --glass-rim-lo: rgb(47 134 190 / 0.22);
-  --glass-shadow:
-    0 1px 1px rgb(19 37 55 / 0.05),
-    0 14px 36px -16px rgb(19 37 55 / 0.3);
+  --glass-shadow: 0 1px 1px rgb(19 37 55 / 0.05), 0 14px 36px -16px rgb(19 37 55 / 0.3);
 }
 
 .dark {
@@ -106,9 +104,7 @@
   --glass-inner: inset 0 0 40px -14px rgb(255 255 255 / 0.22);
   --glass-rim-hi: rgb(255 255 255 / 0.32);
   --glass-rim-lo: rgb(135 194 230 / 0.14);
-  --glass-shadow:
-    0 1px 1px rgb(0 0 0 / 0.3),
-    0 18px 44px -20px rgb(0 0 0 / 0.75);
+  --glass-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 44px -20px rgb(0 0 0 / 0.75);
 }
 
 /* ==========================================================================
@@ -165,9 +161,13 @@
       rgb(255 255 255 / 0) 62%,
       var(--glass-rim-hi) 100%
     );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     mask-composite: exclude;
   }
 
@@ -190,12 +190,8 @@
 
        --card-from-* are seeded per card by useCardReveal(); the fallbacks
        here keep the rule sane on its own. */
-    transform:
-      perspective(900px)
-      translate3d(var(--card-from-x, 0), 30px, -55px)
-      rotateX(9deg)
-      rotate(var(--card-from-rot, 0deg))
-      scale(0.96);
+    transform: perspective(900px) translate3d(var(--card-from-x, 0), 30px, -55px) rotateX(9deg)
+      rotate(var(--card-from-rot, 0deg)) scale(0.96);
   }
 
   main section .glass.card-in {
@@ -231,33 +227,50 @@
       radial-gradient(60% 45% at 22% 18%, var(--glass-sheen), rgb(255 255 255 / 0) 62%),
       radial-gradient(46% 38% at 78% 10%, var(--glass-sheen), rgb(255 255 255 / 0) 60%),
       radial-gradient(55% 50% at 60% 92%, var(--glass-sheen), rgb(255 255 255 / 0) 66%);
-    background-size: 180% 180%, 150% 150%, 200% 200%;
+    background-size:
+      180% 180%,
+      150% 150%,
+      200% 200%;
     animation: liquid-drift 34s ease-in-out infinite alternate;
   }
 
   @keyframes liquid-drift {
     0% {
-      background-position: 0% 0%, 100% 0%, 50% 100%;
+      background-position:
+        0% 0%,
+        100% 0%,
+        50% 100%;
     }
 
     50% {
-      background-position: 42% 28%, 55% 26%, 18% 58%;
+      background-position:
+        42% 28%,
+        55% 26%,
+        18% 58%;
     }
 
     100% {
-      background-position: 14% 62%, 82% 54%, 72% 28%;
+      background-position:
+        14% 62%,
+        82% 54%,
+        72% 28%;
     }
   }
 
   /* Glass with a warm signal edge on hover - the only place where Ember
      shows up on a surface. */
   .glass-interactive {
-    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease,
+      transform 0.4s ease;
   }
 
   .glass-interactive:hover {
     border-color: rgb(249 115 22 / 0.35);
-    box-shadow: var(--glass-shadow), 0 0 0 1px rgb(249 115 22 / 0.12);
+    box-shadow:
+      var(--glass-shadow),
+      0 0 0 1px rgb(249 115 22 / 0.12);
     transform: translateY(-2px);
   }
 }
@@ -290,14 +303,22 @@
   bottom: -0.08em;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgb(249 115 22 / 0) 0%, #f97316 18%, #f97316 82%, rgb(249 115 22 / 0) 100%);
+  background: linear-gradient(
+    90deg,
+    rgb(249 115 22 / 0) 0%,
+    #f97316 18%,
+    #f97316 82%,
+    rgb(249 115 22 / 0) 100%
+  );
   transform: scaleX(0);
   transform-origin: left;
   animation: signal-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
 }
 
 @keyframes signal-draw {
-  to { transform: scaleX(1); }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* ==========================================================================
@@ -339,7 +360,13 @@
       transparent 60px 150px
     ),
     radial-gradient(rgb(47 134 190 / 0.09) 1px, transparent 1px);
-  background-size: auto, auto, auto, auto, auto, 26px 26px;
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    26px 26px;
 }
 
 .dark .ambient {
@@ -354,12 +381,23 @@
       transparent 60px 150px
     ),
     radial-gradient(rgb(135 194 230 / 0.1) 1px, transparent 1px);
-  background-size: auto, auto, auto, auto, auto, 26px 26px;
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    26px 26px;
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(47, 134, 190, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(47, 134, 190, 0.6); }
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(47, 134, 190, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(47, 134, 190, 0.6);
+  }
 }
 
 .animate-pulse-glow {
@@ -408,7 +446,8 @@ html {
    Nuxt Ecosystem Badge
    ========================================================================== */
 @keyframes badge-glow-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
@@ -419,7 +458,8 @@ html {
 }
 
 @keyframes badge-sparkle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0;
     transform: scale(0) rotate(0deg);
   }
@@ -448,7 +488,7 @@ html {
   display: inline-flex;
   border-radius: 9999px;
   padding: 2px;
-  background: linear-gradient(135deg, #00DC82 0%, #00DC82 50%, #36E4DA 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 50%, #36e4da 100%);
 }
 
 .nuxt-badge-glow {
@@ -467,25 +507,20 @@ html {
   gap: 0.5rem;
   padding: 0.5rem 1.25rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
   position: relative;
   overflow: hidden;
 }
 
 .dark .nuxt-badge-content {
-  background: linear-gradient(135deg, rgba(24,24,27,0.95) 0%, rgba(39,39,42,0.9) 100%);
+  background: linear-gradient(135deg, rgba(24, 24, 27, 0.95) 0%, rgba(39, 39, 42, 0.9) 100%);
 }
 
 .nuxt-badge-content::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 220, 130, 0.15) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 220, 130, 0.15) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: badge-shimmer 3s ease-in-out infinite;
 }
@@ -496,7 +531,7 @@ html {
   right: 8px;
   width: 8px;
   height: 8px;
-  background: #00DC82;
+  background: #00dc82;
   border-radius: 50%;
   animation: badge-sparkle 2s ease-in-out infinite;
   animation-delay: 1s;
@@ -506,7 +541,7 @@ html {
 .nuxt-badge-sparkle::after {
   content: '';
   position: absolute;
-  background: #00DC82;
+  background: #00dc82;
 }
 
 .nuxt-badge-sparkle::before {
@@ -547,7 +582,7 @@ html {
   }
 }
 
-:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+:where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--color-glacier-500);
   outline-offset: 2px;
   border-radius: 4px;

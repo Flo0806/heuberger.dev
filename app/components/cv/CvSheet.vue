@@ -61,7 +61,7 @@ onBeforeUnmount(() => observer?.disconnect());
         <article class="sheet">
           <header class="sheet-head">
             <img
-              src="/img/profile.jpeg"
+              src="/img/profile.webp"
               :alt="cv.name"
               width="112"
               height="112"
@@ -248,6 +248,8 @@ onBeforeUnmount(() => observer?.disconnect());
   border-radius: 2px;
   object-fit: cover;
   flex-shrink: 0;
+  /* The photo is a cut-out; a studio backdrop makes it read as a print. */
+  background: linear-gradient(160deg, #eef1f4, #d5dbe2);
   /* Stock photo corners, the way a print is mounted on a page. */
   box-shadow:
     0 0 0 1px rgb(26 31 38 / 0.12),

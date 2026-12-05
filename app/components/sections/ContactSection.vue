@@ -1,26 +1,26 @@
 <script setup lang="ts">
-const { t } = useI18n()
-const appConfig = useAppConfig()
+const { t } = useI18n();
+const appConfig = useAppConfig();
 
 const socials = [
   { name: 'GitHub', icon: 'i-simple-icons-github', url: appConfig.site.socials.github },
   { name: 'LinkedIn', icon: 'i-simple-icons-linkedin', url: appConfig.site.socials.linkedin },
-  { name: 'Bluesky', icon: 'i-simple-icons-bluesky', url: 'https://bsky.app/profile/flo-heuberger.bsky.social' },
-  { name: 'Discord', icon: 'i-simple-icons-discord', url: 'https://discord.com/users/loewnzaan', username: '@loewnzaan' }
-]
+  { name: 'Bluesky', icon: 'i-simple-icons-bluesky', url: appConfig.site.socials.bluesky },
+  {
+    name: 'Discord',
+    icon: 'i-simple-icons-discord',
+    url: 'https://discord.com/users/loewnzaan',
+    username: '@loewnzaan',
+  },
+];
 </script>
 
 <template>
-  <section
-    id="contact"
-    class="section-padding"
-  >
+  <section id="contact" class="section-padding">
     <div class="container mx-auto px-4">
       <div class="max-w-3xl mx-auto text-center">
         <!-- Section Header -->
-        <div
-          class="mb-12"
-        >
+        <div class="mb-12">
           <h2 class="text-4xl md:text-5xl font-bold mb-4">
             <span class="gradient-text">{{ t('contact.title') }}</span>
           </h2>
@@ -29,13 +29,8 @@ const socials = [
         </div>
 
         <!-- Email Button -->
-        <div
-          class="mb-12"
-        >
-          <a
-            :href="`mailto:${appConfig.site.email}`"
-            class="inline-block"
-          >
+        <div class="mb-12">
+          <a :href="`mailto:${appConfig.site.email}`" class="inline-block">
             <UButton
               size="xl"
               color="primary"

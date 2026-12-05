@@ -18,7 +18,7 @@ export const cvEn: CvData = {
     { label: 'GitHub', href: 'https://github.com/Flo0806', icon: 'i-simple-icons-github' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/florian-heuberger-93700b166/',
+      href: 'https://www.linkedin.com/in/flo-heuberger/',
       icon: 'i-simple-icons-linkedin',
     },
     { label: 'npm', href: 'https://www.npmjs.com/~flogersoft', icon: 'i-simple-icons-npm' },

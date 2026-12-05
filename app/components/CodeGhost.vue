@@ -23,84 +23,72 @@ const SNIPPETS = [
   'if (isFriday && willDeploy) console.warn("bold")',
   'defineNuxtModule({ meta: { name: "yet-another-module" } })',
   'watch(deadline, () => scope.creep())',
-  'nuxi upgrade --force // leap of faith'
-]
+  'nuxi upgrade --force // leap of faith',
+];
 
-const TYPE_MS = 45 // head speed
-const ERASE_MS = 38 // tail speed, once it runs on its own
-const TAIL_START = 0.85 // tail sets off at 45% of the line
-const HOLD_MS = 920 // pause before the next line
-const FIRST_DELAY_MS = 1200
+const TYPE_MS = 45; // head speed
+const ERASE_MS = 38; // tail speed, once it runs on its own
+const TAIL_START = 0.85; // tail sets off at 45% of the line
+const HOLD_MS = 920; // pause before the next line
+const FIRST_DELAY_MS = 1200;
 
-const chars = ref<string[]>([])
-const head = ref(0)
-const tail = ref(0)
-const top = ref('0%')
-const left = ref('0%')
+const chars = ref<string[]>([]);
+const head = ref(0);
+const tail = ref(0);
+const top = ref('0%');
+const left = ref('0%');
 
-let timer: ReturnType<typeof setTimeout> | undefined
+let timer: ReturnType<typeof setTimeout> | undefined;
 
 const run = () => {
-  const line = SNIPPETS[Math.floor(Math.random() * SNIPPETS.length)] as string
-  chars.value = [...line]
-  head.value = 0
-  tail.value = 0
-  top.value = `${12 + Math.random() * 68}%`
-  left.value = `${4 + Math.random() * 30}%`
+  const line = SNIPPETS[Math.floor(Math.random() * SNIPPETS.length)] as string;
+  chars.value = [...line];
+  head.value = 0;
+  tail.value = 0;
+  top.value = `${12 + Math.random() * 68}%`;
+  left.value = `${4 + Math.random() * 30}%`;
 
-  const tailStartsAt = Math.floor(line.length * TAIL_START)
+  const tailStartsAt = Math.floor(line.length * TAIL_START);
 
   const step = () => {
-    const typing = head.value < line.length
-    if (typing) head.value++
+    const typing = head.value < line.length;
+    if (typing) head.value++;
 
     // While typing, the tail keeps pace with the head, so a travelling window
     // of roughly 45% of the line stays visible.
-    if (head.value >= tailStartsAt && tail.value < line.length) tail.value++
+    if (head.value >= tailStartsAt && tail.value < line.length) tail.value++;
 
     if (tail.value >= line.length) {
-      timer = setTimeout(run, HOLD_MS)
-      return
+      timer = setTimeout(run, HOLD_MS);
+      return;
     }
 
-    timer = setTimeout(step, typing ? TYPE_MS : ERASE_MS)
-  }
+    timer = setTimeout(step, typing ? TYPE_MS : ERASE_MS);
+  };
 
-  step()
-}
+  step();
+};
 
 const stateOf = (i: number) => {
-  if (i < tail.value) return 'gone'
-  if (i < head.value) return 'lit'
-  return 'dark'
-}
+  if (i < tail.value) return 'gone';
+  if (i < head.value) return 'lit';
+  return 'dark';
+};
 
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  timer = setTimeout(run, FIRST_DELAY_MS)
-})
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setTimeout(run, FIRST_DELAY_MS);
+});
 
 onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer)
-})
+  if (timer) clearTimeout(timer);
+});
 </script>
 
 <template>
-  <div
-    class="code-ghost"
-    :style="{ top, left }"
-    aria-hidden="true"
-  >
-    <span
-      v-for="(ch, i) in chars"
-      :key="i"
-      :class="['cg-char', `cg-${stateOf(i)}`]"
-    >{{ ch }}</span>
-    <span
-      v-if="chars.length"
-      class="cg-caret"
-      :style="{ left: `${head}ch` }"
-    />
+  <div class="code-ghost" :style="{ top, left }" aria-hidden="true">
+    <span v-for="(ch, i) in chars" :key="i" :class="['cg-char', `cg-${stateOf(i)}`]">{{ ch }}</span>
+    <span v-if="chars.length" class="cg-caret" :style="{ left: `${head}ch` }" />
   </div>
 </template>
 
@@ -118,7 +106,9 @@ onBeforeUnmount(() => {
 .cg-char {
   opacity: 0;
   color: var(--color-glacier-600);
-  transition: opacity 0.45s ease-out, text-shadow 0.45s ease-out;
+  transition:
+    opacity 0.45s ease-out,
+    text-shadow 0.45s ease-out;
 }
 
 .cg-lit {
@@ -144,8 +134,13 @@ onBeforeUnmount(() => {
 }
 
 @keyframes cg-blink {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 0.15; }
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.15;
+  }
 }
 
 .dark .cg-char {
@@ -154,7 +149,9 @@ onBeforeUnmount(() => {
 
 .dark .cg-lit {
   opacity: 0.32;
-  text-shadow: 0 0 8px rgb(135 194 230 / 0.5), 0 0 22px rgb(47 134 190 / 0.3);
+  text-shadow:
+    0 0 8px rgb(135 194 230 / 0.5),
+    0 0 22px rgb(47 134 190 / 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

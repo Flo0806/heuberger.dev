@@ -8,7 +8,7 @@ import type { CvData } from '#shared/cv';
  * than a hydrated SPA. Rendered from the same shared data as /cv, so it can
  * never drift from what a human sees. `?lang=en` for English, German default.
  */
-function render(cv: CvData) {
+function render(cv: CvData, live: LiveFigures) {
   const present = cv.locale === 'de' ? 'heute' : 'present';
   const month = (iso: string | null) => formatCvMonth(iso, cv.locale, present);
   const range = (from: string, to: string | null) =>
@@ -80,6 +80,7 @@ function render(cv: CvData) {
     ...cv.summary.flatMap((p) => [p, '']),
     `## ${h.facts}`,
     ...cv.facts.map((f) => `- **${f.value}** ${f.label}${f.note ? ` (${f.note})` : ''}`),
+    ...liveFacts(cv, live),
     '',
     `## ${h.awards}`,
     ...cv.awards.flatMap((a) => [
@@ -121,11 +122,27 @@ function render(cv: CvData) {
   ].join('\n');
 }
 
-export default defineEventHandler((event) => {
+/** Live figures as fact lines; a figure that could not be fetched is left out. */
+function liveFacts(cv: CvData, live: LiveFigures) {
+  const de = cv.locale === 'de';
+  const prs = de
+    ? 'gemergte Pull Requests in der Nuxt-Organisation auf GitHub'
+    : 'merged pull requests in the Nuxt GitHub organization';
+  const downloads = de
+    ? `npm-Downloads im letzten Monat über ${live.packages} Pakete`
+    : `npm downloads last month across ${live.packages} packages`;
+  return [
+    live.mergedNuxtPrs && `- **${live.mergedNuxtPrs}** ${prs}`,
+    live.monthlyDownloads &&
+      `- **${live.monthlyDownloads.toLocaleString(de ? 'de-DE' : 'en')}** ${downloads}`,
+  ].filter((line): line is string => Boolean(line));
+}
+
+export default defineEventHandler(async (event) => {
   const lang = getQuery(event).lang;
   const cv = cvByLocale[isCvLocale(lang) ? lang : 'de'];
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8');
   setResponseHeader(event, 'Cache-Control', 'public, max-age=3600');
-  return render(cv);
+  return render(cv, await getLiveFigures());
 });
