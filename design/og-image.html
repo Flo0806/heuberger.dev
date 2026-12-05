@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  Source for public/img/og-image.jpg, the site-wide social card. Render at 2x and downscale:
+
+    google-chrome --headless=new --force-device-scale-factor=2 --window-size=1200,630 --screenshot=og.png design/og-image.html
+-->
 <html>
 <head>
 <meta charset="utf-8">
@@ -133,6 +138,8 @@
     border-radius: 50%;
     overflow: hidden;
     border: 3px solid rgb(135 194 230 / 0.28);
+    /* The photo is a transparent cut-out; this is the backdrop it stands on. */
+    background: radial-gradient(circle at 50% 38%, rgb(249 115 22 / 0.3), rgb(22 28 36) 72%);
     box-shadow:
       0 0 0 14px rgb(47 134 190 / 0.07),
       0 30px 70px -25px rgb(0 0 0 / 0.85);
@@ -176,7 +183,7 @@
 
     <div class="right">
       <div class="glow"></div>
-      <div class="photo"><img src="profile.jpeg" alt=""></div>
+      <div class="photo"><img src="../public/img/profile.webp" alt=""></div>
     </div>
   </div>
 
