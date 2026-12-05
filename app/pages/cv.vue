@@ -48,11 +48,14 @@ useHead(() => ({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        dateModified: '2026-09-12',
+        url: `${appConfig.site.url}/cv`,
+        dateModified: '2026-12-05',
         mainEntity: {
           '@type': 'Person',
+          // Same node as the site-wide graph, so crawlers merge the two.
+          '@id': schemaIds(appConfig.site.url).person,
           name: cv.value.name,
-          url: `${appConfig.site.url}/cv`,
+          url: appConfig.site.url,
           jobTitle: cv.value.title,
           description: cv.value.summary.join(' '),
           sameAs: cv.value.links

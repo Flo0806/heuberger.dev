@@ -148,9 +148,14 @@
     "learnMore": "Learn more"
   },
   "company": {
-    "label": "Founder & CEO",
+    "label": "Founder & Owner",
     "title": "FH SoftDev",
-    "description": "Through my company, I develop custom software solutions for businesses of all sizes. From initial concept to final product – I guide projects with technical expertise and attention to detail.",
+    "description": "Since 2016 I have been building software for businesses with FH SoftDev, and I stay on after launch: hosting, maintenance, new features. The production software LSE has been running at Globus Meisterbäckerei for more than ten years.",
+    "product": {
+      "label": "From the bakehouse",
+      "text": "{product} is the bakery software I would have wanted as a master baker: from the order to the baking list to the e-invoice.",
+      "schema": "Bakery software by a master baker: orders, standing orders, recipes, baking lists, packing lists, delivery notes, shift planning and e-invoicing (XRechnung, ZUGFeRD) in one web app."
+    },
     "services": {
       "web": "Web Development",
       "consulting": "IT Consulting",
@@ -173,8 +178,8 @@
   },
   "seo": {
     "title": "Florian Heuberger - Nuxt & Vue Developer, ZUGFeRD/XRechnung",
-    "description": "Senior Fullstack Developer and Nuxt Ecosystem Member. I build jasy for ZUGFeRD and XRechnung compliant PDFs, the Nuxtathon leaderboard and Nuxt modules.",
-    "keywords": "Nuxt, Nuxt module, Nuxt ecosystem, Vue.js, TypeScript, fullstack developer, ZUGFeRD, XRechnung, Factur-X, EN 16931, e-invoicing, jasy, jasy-pdf, Nuxtathon, nuxt-spyglass, vorm-vue, Florian Heuberger",
+    "description": "Senior Fullstack Developer, Nuxt Ecosystem Member and founder of FH SoftDev. I build jasy for ZUGFeRD and XRechnung, Ährwerk for bakeries and Nuxt modules.",
+    "keywords": "Nuxt, Nuxt module, Nuxt ecosystem, Vue.js, TypeScript, fullstack developer, ZUGFeRD, XRechnung, Factur-X, EN 16931, e-invoicing, jasy, jasy-pdf, Nuxtathon, nuxt-spyglass, vorm-vue, FH SoftDev, Ährwerk, bakery software, Florian Heuberger",
     "imageAlt": "Florian Heuberger - Senior Fullstack Developer and Nuxt Ecosystem Member"
   },
   "creator": {
@@ -227,7 +232,7 @@
     },
     "seo": {
       "title": "Résumé - Florian Heuberger, Senior Fullstack Developer (Vue, Nuxt, TypeScript)",
-      "description": "Résumé of Florian Heuberger: Senior Fullstack Developer, Nuxt ecosystem member, Nuxtathon champion 2026, team lead and trainer. Career changer with a master craftsman certificate and 17 years of leadership experience.",
+      "description": "Résumé of Florian Heuberger: Senior Fullstack Developer, Nuxt ecosystem member, Nuxtathon champion 2026. Master baker with 17 years of leadership experience.",
       "imageAlt": "Florian Heuberger’s résumé as a sheet of paper: Nuxtathon win, 20+ packages, team lead, 150+ machines monitored, 350 staff."
     },
     "reason": "Why the move:",

@@ -67,7 +67,7 @@ const currentYear = new Date().getFullYear()
               <UIcon name="i-simple-icons-linkedin" class="w-5 h-5" />
             </a>
             <a
-              href="https://bsky.app/profile/flo-heuberger.bsky.social"
+              :href="appConfig.site.socials.bluesky"
               target="_blank"
               rel="noopener noreferrer"
               class="text-zinc-600 dark:text-zinc-500 hover:text-orange-400 transition-colors"

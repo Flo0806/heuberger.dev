@@ -91,7 +91,7 @@ const scrollTo = (href: string) => {
       <div class="flex items-center gap-2">
         <!-- Bluesky -->
         <UButton
-          to="https://bsky.app/profile/flo-heuberger.bsky.social"
+          :to="appConfig.site.socials.bluesky"
           target="_blank"
           variant="ghost"
           color="neutral"

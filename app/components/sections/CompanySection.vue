@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const colorMode = useColorMode()
+const { company, product } = useAppConfig().site
 
 const services = [
   { key: 'web', icon: 'i-heroicons-globe-alt' },
@@ -30,7 +31,7 @@ const services = [
                 class="shrink-0"
               >
                 <a
-                  href="https://fh-softdev.de"
+                  :href="company.url"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="block hover:scale-105 transition-transform duration-300"
@@ -80,9 +81,23 @@ const services = [
                   </div>
                 </div>
 
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6 max-w-2xl">
+                  <span class="block text-orange-400 font-medium mb-1">{{ t('company.product.label') }}</span>
+                  <i18n-t keypath="company.product.text" tag="span" scope="global">
+                    <template #product>
+                      <a
+                        :href="product.url"
+                        target="_blank"
+                        rel="noopener"
+                        class="font-medium text-zinc-800 dark:text-zinc-200 underline decoration-orange-400/50 underline-offset-4 hover:decoration-orange-400 transition-colors"
+                      >{{ product.name }}</a>
+                    </template>
+                  </i18n-t>
+                </p>
+
                 <!-- CTA -->
                 <a
-                  href="https://fh-softdev.de"
+                  :href="company.url"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 transition-colors group"
