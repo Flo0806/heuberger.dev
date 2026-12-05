@@ -147,7 +147,7 @@ export function useSiteSeo() {
       '@id': ids.person,
       name: site.name,
       url: site.url,
-      image: new URL('/img/profile.jpeg', site.url).href,
+      image: new URL('/img/profile.webp', site.url).href,
       jobTitle: t('hero.title'),
       description: t('seo.description'),
       sameAs: Object.values(site.socials),

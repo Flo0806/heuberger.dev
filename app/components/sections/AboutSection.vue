@@ -49,7 +49,9 @@ const facts = computed(() => [
                   class="relative rounded-full overflow-hidden border-4 border-orange-500/20 shadow-2xl shadow-orange-500/20"
                 >
                   <img
-                    src="/img/profile.jpeg"
+                    src="/img/profile.webp"
+                    width="768"
+                    height="768"
                     alt="Florian Heuberger"
                     class="w-full h-full object-cover"
                   />
