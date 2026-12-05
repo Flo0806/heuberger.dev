@@ -35,6 +35,12 @@ const REQUEST_TIMEOUT_MS = 5000;
 const ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1000;
 
+/** Statuses worth another attempt; any other HTTP answer is final. */
+const TRANSIENT = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+/** The HTTP status of a failed fetch, or undefined for network errors and timeouts. */
+const statusOf = (error: unknown) => (error as { status?: number } | null)?.status;
+
 /**
  * One npm call with its own timeout per attempt. Retried here rather than by
  * ofetch: ofetch drops `timeout` once a `signal` is passed, and its retries
@@ -51,7 +57,9 @@ async function npmGet<T>(url: string, budget: AbortSignal, query?: Record<string
         signal: AbortSignal.any([budget, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
       });
     } catch (error) {
-      if (attempt >= ATTEMPTS || budget.aborted) throw error;
+      const status = statusOf(error);
+      const transient = status === undefined || TRANSIENT.has(status);
+      if (!transient || attempt >= ATTEMPTS || budget.aborted) throw error;
       await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
     }
   }
@@ -59,13 +67,20 @@ async function npmGet<T>(url: string, budget: AbortSignal, query?: Record<string
 
 /**
  * One request per package: the bulk endpoint does not accept scoped names
- * (@jasy/pdf, ...), which are most of the list.
+ * (@jasy/pdf, ...), which are most of the list. A 404 is a definite answer
+ * (unpublished, search index not caught up yet) and counts as 0; failing the
+ * run on it would block the figure until the index drops the package.
  */
 function lastMonthDownloads(name: string, budget: AbortSignal) {
   return npmGet<NpmDownloadsPoint>(
     `https://api.npmjs.org/downloads/point/last-month/${name}`,
     budget,
-  ).then((point) => point.downloads);
+  )
+    .then((point) => point.downloads)
+    .catch((error) => {
+      if (statusOf(error) === 404) return 0;
+      throw error;
+    });
 }
 
 /**
