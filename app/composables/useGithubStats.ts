@@ -12,24 +12,24 @@
  * requests are capped at 60 per hour per IP, shared across all visitors.
  */
 export interface GithubRepoStat {
-  name: string
-  fullName: string
-  url: string
-  description: string | null
-  stars: number
-  language: string | null
+  name: string;
+  fullName: string;
+  url: string;
+  description: string | null;
+  stars: number;
+  language: string | null;
 }
 
 export interface GithubStats {
-  totalStars: number
+  totalStars: number;
   /** Merged pull requests into the nuxt GitHub org. */
-  mergedNuxtPrs: number
-  repos: GithubRepoStat[]
+  mergedNuxtPrs: number;
+  repos: GithubRepoStat[];
 }
 
 export function useGithubStats() {
   return useFetch<GithubStats>('/api/github-stats', {
     key: 'github-stats',
-    default: (): GithubStats => ({ totalStars: 0, mergedNuxtPrs: 0, repos: [] })
-  })
+    default: (): GithubStats => ({ totalStars: 0, mergedNuxtPrs: 0, repos: [] }),
+  });
 }

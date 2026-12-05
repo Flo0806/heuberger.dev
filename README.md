@@ -20,11 +20,11 @@ I'm a Senior Fullstack Developer with a passion for Vue.js and the Nuxt ecosyste
 
 ### Published Packages
 
-| Package | Description |
-|---------|-------------|
-| [vorm-vue](https://www.npmjs.com/package/vorm-vue) | Vue Form Library |
-| [vorm-nuxt](https://www.npmjs.com/package/vorm-nuxt) | Nuxt Module for vorm-vue |
-| [lintmon](https://marketplace.visualstudio.com/items?itemName=FHSoftDev.lintmon) | VSCode Extension |
+| Package                                                                          | Description              |
+| -------------------------------------------------------------------------------- | ------------------------ |
+| [vorm-vue](https://www.npmjs.com/package/vorm-vue)                               | Vue Form Library         |
+| [vorm-nuxt](https://www.npmjs.com/package/vorm-nuxt)                             | Nuxt Module for vorm-vue |
+| [lintmon](https://marketplace.visualstudio.com/items?itemName=FHSoftDev.lintmon) | VSCode Extension         |
 
 ## Features
 

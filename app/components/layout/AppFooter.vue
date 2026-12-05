@@ -1,8 +1,8 @@
 <script setup lang="ts">
-const { t } = useI18n()
-const appConfig = useAppConfig()
+const { t } = useI18n();
+const appConfig = useAppConfig();
 
-const currentYear = new Date().getFullYear()
+const currentYear = new Date().getFullYear();
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const currentYear = new Date().getFullYear()
           <UIcon name="i-heroicons-heart-solid" class="w-4 h-4 text-red-500" />
         </div>
 
-                <!-- Résumé, in both the form people read and the one crawlers do -->
+        <!-- Résumé, in both the form people read and the one crawlers do -->
         <nav class="flex items-center gap-4 text-sm">
           <NuxtLink
             to="/cv"

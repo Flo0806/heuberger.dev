@@ -1,24 +1,24 @@
 <script setup lang="ts">
-const { locale, locales, setLocale } = useI18n()
+const { locale, locales, setLocale } = useI18n();
 
 const availableLocales = computed(() =>
-  locales.value.filter(i => typeof i === 'object' && i.code !== locale.value)
-)
+  locales.value.filter((i) => typeof i === 'object' && i.code !== locale.value),
+);
 
-useSectionAmbient()
-useCardReveal()
+useSectionAmbient();
+useCardReveal();
 
 // Without JS nothing ever adds .card-in, so undo the hidden state.
 useHead({
-  noscript: [{ innerHTML: '<style>main section .glass{opacity:1;transform:none}</style>' }]
-})
+  noscript: [{ innerHTML: '<style>main section .glass{opacity:1;transform:none}</style>' }],
+});
 
 const toggleLocale = () => {
-  const next = availableLocales.value[0]
+  const next = availableLocales.value[0];
   if (next && typeof next === 'object') {
-    setLocale(next.code)
+    setLocale(next.code);
   }
-}
+};
 </script>
 
 <template>
@@ -26,17 +26,12 @@ const toggleLocale = () => {
     <LiquidGlassFilter />
 
     <!-- Backdrop the glass panels refract; stays behind the z-10 main. -->
-    <div
-      class="ambient"
-      aria-hidden="true"
-    />
+    <div class="ambient" aria-hidden="true" />
 
     <CodeGhost />
 
     <!-- Header -->
-    <LayoutAppHeader
-      @toggle-locale="toggleLocale"
-    />
+    <LayoutAppHeader @toggle-locale="toggleLocale" />
 
     <!-- Main content -->
     <main class="relative z-10">

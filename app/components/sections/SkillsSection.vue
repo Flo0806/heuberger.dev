@@ -1,54 +1,168 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t } = useI18n();
 
 const primarySkills = [
-  { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs', color: 'text-green-400', link: 'https://vuejs.org/' },
-  { name: 'Nuxt', icon: 'i-simple-icons-nuxtdotjs', color: 'text-green-500', link: 'https://nuxt.com/' },
-  { name: 'TypeScript', icon: 'i-simple-icons-typescript', color: 'text-blue-400', link: 'https://www.typescriptlang.org/' },
-  { name: 'Node.js', icon: 'i-simple-icons-nodedotjs', color: 'text-green-600', link: 'https://nodejs.org/' },
-  { name: 'NestJS', icon: 'i-simple-icons-nestjs', color: 'text-rose-600', link: 'https://nestjs.com/' },
-  { name: 'Python', icon: 'i-simple-icons-python', color: 'text-yellow-400', link: 'https://www.python.org/' }
-]
+  {
+    name: 'Vue.js',
+    icon: 'i-simple-icons-vuedotjs',
+    color: 'text-green-400',
+    link: 'https://vuejs.org/',
+  },
+  {
+    name: 'Nuxt',
+    icon: 'i-simple-icons-nuxtdotjs',
+    color: 'text-green-500',
+    link: 'https://nuxt.com/',
+  },
+  {
+    name: 'TypeScript',
+    icon: 'i-simple-icons-typescript',
+    color: 'text-blue-400',
+    link: 'https://www.typescriptlang.org/',
+  },
+  {
+    name: 'Node.js',
+    icon: 'i-simple-icons-nodedotjs',
+    color: 'text-green-600',
+    link: 'https://nodejs.org/',
+  },
+  {
+    name: 'NestJS',
+    icon: 'i-simple-icons-nestjs',
+    color: 'text-rose-600',
+    link: 'https://nestjs.com/',
+  },
+  {
+    name: 'Python',
+    icon: 'i-simple-icons-python',
+    color: 'text-yellow-400',
+    link: 'https://www.python.org/',
+  },
+];
 
 const secondarySkills = [
-  { name: 'Angular', icon: 'i-simple-icons-angular', color: 'text-red-500', link: 'https://angular.io/' },
-  { name: 'React', icon: 'i-simple-icons-react', color: 'text-cyan-400', link: 'https://react.dev/' },
-  { name: 'Next.js', icon: 'i-simple-icons-nextdotjs', color: 'text-zinc-100', link: 'https://nextjs.org/' }
-]
+  {
+    name: 'Angular',
+    icon: 'i-simple-icons-angular',
+    color: 'text-red-500',
+    link: 'https://angular.io/',
+  },
+  {
+    name: 'React',
+    icon: 'i-simple-icons-react',
+    color: 'text-cyan-400',
+    link: 'https://react.dev/',
+  },
+  {
+    name: 'Next.js',
+    icon: 'i-simple-icons-nextdotjs',
+    color: 'text-zinc-100',
+    link: 'https://nextjs.org/',
+  },
+];
 
 const tools = [
-  { name: 'Git', icon: 'i-simple-icons-git', color: 'text-orange-500', link: 'https://git-scm.com/' },
-  { name: 'GitHub', icon: 'i-simple-icons-github', color: 'text-zinc-100', link: 'https://github.com/' },
-  { name: 'GitLab', icon: 'i-simple-icons-gitlab', color: 'text-orange-600', link: 'https://gitlab.com/' },
-  { name: 'Docker', icon: 'i-simple-icons-docker', color: 'text-blue-500', link: 'https://www.docker.com/' },
-  { name: 'VS Code', icon: 'i-simple-icons-visualstudiocode', color: 'text-blue-400', link: 'https://code.visualstudio.com/' },
+  {
+    name: 'Git',
+    icon: 'i-simple-icons-git',
+    color: 'text-orange-500',
+    link: 'https://git-scm.com/',
+  },
+  {
+    name: 'GitHub',
+    icon: 'i-simple-icons-github',
+    color: 'text-zinc-100',
+    link: 'https://github.com/',
+  },
+  {
+    name: 'GitLab',
+    icon: 'i-simple-icons-gitlab',
+    color: 'text-orange-600',
+    link: 'https://gitlab.com/',
+  },
+  {
+    name: 'Docker',
+    icon: 'i-simple-icons-docker',
+    color: 'text-blue-500',
+    link: 'https://www.docker.com/',
+  },
+  {
+    name: 'VS Code',
+    icon: 'i-simple-icons-visualstudiocode',
+    color: 'text-blue-400',
+    link: 'https://code.visualstudio.com/',
+  },
   { name: 'oxc', icon: 'i-simple-icons-oxc', color: 'text-cyan-300', link: 'https://oxc.rs/' },
-  { name: 'Tailwind', icon: 'i-simple-icons-tailwindcss', color: 'text-cyan-400', link: 'https://tailwindcss.com/' },
-  { name: 'PostgreSQL', icon: 'i-simple-icons-postgresql', color: 'text-blue-300', link: 'https://www.postgresql.org/' },
-  { name: 'MongoDB', icon: 'i-simple-icons-mongodb', color: 'text-green-500', link: 'https://www.mongodb.com/' },
+  {
+    name: 'Tailwind',
+    icon: 'i-simple-icons-tailwindcss',
+    color: 'text-cyan-400',
+    link: 'https://tailwindcss.com/',
+  },
+  {
+    name: 'PostgreSQL',
+    icon: 'i-simple-icons-postgresql',
+    color: 'text-blue-300',
+    link: 'https://www.postgresql.org/',
+  },
+  {
+    name: 'MongoDB',
+    icon: 'i-simple-icons-mongodb',
+    color: 'text-green-500',
+    link: 'https://www.mongodb.com/',
+  },
   { name: 'Redis', icon: 'i-simple-icons-redis', color: 'text-red-500', link: 'https://redis.io/' },
-  { name: 'InfluxDB', icon: 'i-simple-icons-influxdb', color: 'text-purple-400', link: 'https://www.influxdata.com/' },
-  { name: 'RabbitMQ', icon: 'i-simple-icons-rabbitmq', color: 'text-orange-500', link: 'https://www.rabbitmq.com/' },
-  { name: 'Postman', icon: 'i-simple-icons-postman', color: 'text-orange-500', link: 'https://www.postman.com/' },
-  { name: 'Nuxt Spyglass', icon: 'i-heroicons-magnifying-glass', color: 'text-cyan-400', link: 'https://spyglass.fh-softdev.de' },
-  { name: 'Linux', icon: 'i-simple-icons-linux', color: 'text-yellow-500', link: 'https://www.linux.org/' },
-  { name: 'Windows', icon: 'i-simple-icons-windows', color: 'text-blue-400', link: 'https://www.microsoft.com/windows' },
-  { name: 'macOS', icon: 'i-simple-icons-apple', color: 'text-zinc-300', link: 'https://www.apple.com/macos/' }
-]
-
+  {
+    name: 'InfluxDB',
+    icon: 'i-simple-icons-influxdb',
+    color: 'text-purple-400',
+    link: 'https://www.influxdata.com/',
+  },
+  {
+    name: 'RabbitMQ',
+    icon: 'i-simple-icons-rabbitmq',
+    color: 'text-orange-500',
+    link: 'https://www.rabbitmq.com/',
+  },
+  {
+    name: 'Postman',
+    icon: 'i-simple-icons-postman',
+    color: 'text-orange-500',
+    link: 'https://www.postman.com/',
+  },
+  {
+    name: 'Nuxt Spyglass',
+    icon: 'i-heroicons-magnifying-glass',
+    color: 'text-cyan-400',
+    link: 'https://spyglass.fh-softdev.de',
+  },
+  {
+    name: 'Linux',
+    icon: 'i-simple-icons-linux',
+    color: 'text-yellow-500',
+    link: 'https://www.linux.org/',
+  },
+  {
+    name: 'Windows',
+    icon: 'i-simple-icons-windows',
+    color: 'text-blue-400',
+    link: 'https://www.microsoft.com/windows',
+  },
+  {
+    name: 'macOS',
+    icon: 'i-simple-icons-apple',
+    color: 'text-zinc-300',
+    link: 'https://www.apple.com/macos/',
+  },
+];
 </script>
 
 <template>
-  <section
-    id="skills"
-    class="section-padding"
-  >
+  <section id="skills" class="section-padding">
     <div class="container mx-auto px-4">
       <div class="max-w-6xl mx-auto">
         <!-- Section Header -->
-        <div
-          class="text-center mb-16"
-        >
+        <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold mb-4">
             <span class="gradient-text">{{ t('skills.title') }}</span>
           </h2>
@@ -57,9 +171,7 @@ const tools = [
 
         <!-- Primary Skills -->
         <div class="mb-12">
-          <h3
-            class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center"
-          >
+          <h3 class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center">
             {{ t('skills.primary') }}
           </h3>
           <div class="flex flex-wrap justify-center gap-4">
@@ -79,9 +191,7 @@ const tools = [
 
         <!-- Secondary Skills -->
         <div class="mb-12">
-          <h3
-            class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center"
-          >
+          <h3 class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center">
             {{ t('skills.secondary') }}
           </h3>
           <div class="flex flex-wrap justify-center gap-4">
@@ -101,9 +211,7 @@ const tools = [
 
         <!-- Tools -->
         <div>
-          <h3
-            class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center"
-          >
+          <h3 class="text-lg font-semibold text-zinc-700 dark:text-zinc-300 mb-6 text-center">
             {{ t('skills.tools') }}
           </h3>
           <div class="flex flex-wrap justify-center gap-3">

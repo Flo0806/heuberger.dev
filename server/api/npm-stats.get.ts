@@ -9,18 +9,18 @@
  * scopes has to be kept in sync here — publishing under a new org is picked
  * up automatically.
  */
-const MAINTAINER = 'flogersoft'
+const MAINTAINER = 'flogersoft';
 
 /** The registry search API caps one page at 250, far above the current count. */
-const PAGE_SIZE = 250
+const PAGE_SIZE = 250;
 
 interface NpmSearchResponse {
-  total: number
-  objects: { package: { name: string } }[]
+  total: number;
+  objects: { package: { name: string } }[];
 }
 
 interface NpmDownloadsPoint {
-  downloads: number
+  downloads: number;
 }
 
 /**
@@ -28,10 +28,11 @@ interface NpmDownloadsPoint {
  * (@jasy/pdf, ...), which are most of the list.
  */
 function lastMonthDownloads(name: string) {
-  return $fetch<NpmDownloadsPoint>(
-    `https://api.npmjs.org/downloads/point/last-month/${name}`,
-    { headers: { 'User-Agent': 'heuberger.dev' }, retry: 3, retryDelay: 2000 }
-  ).then(point => point.downloads)
+  return $fetch<NpmDownloadsPoint>(`https://api.npmjs.org/downloads/point/last-month/${name}`, {
+    headers: { 'User-Agent': 'heuberger.dev' },
+    retry: 3,
+    retryDelay: 2000,
+  }).then((point) => point.downloads);
 }
 
 /**
@@ -41,35 +42,35 @@ function lastMonthDownloads(name: string) {
  * with holes in it for six hours.
  */
 async function downloadsByPackage(packages: string[]) {
-  const BATCH = 4
-  const counts: number[] = []
+  const BATCH = 4;
+  const counts: number[] = [];
   for (let i = 0; i < packages.length; i += BATCH) {
-    counts.push(...await Promise.all(packages.slice(i, i + BATCH).map(lastMonthDownloads)))
+    counts.push(...(await Promise.all(packages.slice(i, i + BATCH).map(lastMonthDownloads))));
   }
-  return counts
+  return counts;
 }
 
-export default defineCachedEventHandler(async () => {
-  const result = await $fetch<NpmSearchResponse>(
-    'https://registry.npmjs.org/-/v1/search',
-    {
+export default defineCachedEventHandler(
+  async () => {
+    const result = await $fetch<NpmSearchResponse>('https://registry.npmjs.org/-/v1/search', {
       query: { text: `maintainer:${MAINTAINER}`, size: PAGE_SIZE },
-      headers: { 'User-Agent': 'heuberger.dev' }
-    }
-  ).catch(() => null)
+      headers: { 'User-Agent': 'heuberger.dev' },
+    }).catch(() => null);
 
-  if (!result) return { count: 0, packages: [], downloads: {}, totalDownloads: 0 }
+    if (!result) return { count: 0, packages: [], downloads: {}, totalDownloads: 0 };
 
-  const packages = result.objects.map(entry => entry.package.name).sort()
-  const counts = await downloadsByPackage(packages)
-  const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]))
-  const totalDownloads = counts.reduce((sum, count) => sum + count, 0)
+    const packages = result.objects.map((entry) => entry.package.name).sort();
+    const counts = await downloadsByPackage(packages);
+    const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]));
+    const totalDownloads = counts.reduce((sum, count) => sum + count, 0);
 
-  return { count: packages.length, packages, downloads, totalDownloads }
-}, {
-  // Publishing is not a per-minute event, so this is cached hard.
-  maxAge: 60 * 60 * 6,
-  // A whole day of stale-while-revalidate: yesterday's number beats none.
-  staleMaxAge: 60 * 60 * 24,
-  name: 'npm-stats-downloads'
-})
+    return { count: packages.length, packages, downloads, totalDownloads };
+  },
+  {
+    // Publishing is not a per-minute event, so this is cached hard.
+    maxAge: 60 * 60 * 6,
+    // A whole day of stale-while-revalidate: yesterday's number beats none.
+    staleMaxAge: 60 * 60 * 24,
+    name: 'npm-stats-downloads',
+  },
+);

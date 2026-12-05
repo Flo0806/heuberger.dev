@@ -22,39 +22,39 @@ const SECTION_STRIPE: Record<string, string> = {
   projects: '#a9d78d',
   uses: '#e7c079',
   hardware: '#f0a670',
-  contact: '#ef9a86'
-}
+  contact: '#ef9a86',
+};
 
 export function useSectionAmbient() {
-  let observer: IntersectionObserver | undefined
+  let observer: IntersectionObserver | undefined;
 
   onMounted(() => {
-    const ambient = document.querySelector<HTMLElement>('.ambient')
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>('main section[id]')
-    ).filter(section => section.id in SECTION_STRIPE)
+    const ambient = document.querySelector<HTMLElement>('.ambient');
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]')).filter(
+      (section) => section.id in SECTION_STRIPE,
+    );
 
-    if (!ambient || !sections.length) return
+    if (!ambient || !sections.length) return;
 
     // Collapsing the root to a zero-height line at the viewport centre means
     // exactly one section intersects at a time, however tall the sections are.
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          const colour = SECTION_STRIPE[(entry.target as HTMLElement).id]
+          if (!entry.isIntersecting) continue;
+          const colour = SECTION_STRIPE[(entry.target as HTMLElement).id];
           if (colour) {
-            ambient.style.setProperty('--ambient-stripe', colour)
+            ambient.style.setProperty('--ambient-stripe', colour);
           }
         }
       },
-      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
-    )
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
+    );
 
-    sections.forEach(section => observer?.observe(section))
-  })
+    sections.forEach((section) => observer?.observe(section));
+  });
 
   onBeforeUnmount(() => {
-    observer?.disconnect()
-  })
+    observer?.disconnect();
+  });
 }

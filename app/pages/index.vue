@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const scrollTo = (href: string) => {
-  const el = document.querySelector(href)
+  const el = document.querySelector(href);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: 'smooth' });
   }
-}
+};
 </script>
 
 <template>
