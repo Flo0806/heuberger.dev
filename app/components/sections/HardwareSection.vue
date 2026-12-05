@@ -7,18 +7,21 @@ const hardware = {
     { name: 'DELL PowerEdge R440', specs: 'Homelab Server', icon: 'i-heroicons-server' }
   ],
   workstation: [
+    { name: 'MEDION Erazer', specs: 'Desktop PC', icon: 'i-heroicons-computer-desktop' },
     { name: 'Intel Core i5-13400', specs: '16 Threads', icon: 'i-heroicons-cpu-chip' },
     { name: '64GB DDR5 RAM', specs: 'System Memory', icon: 'i-heroicons-circle-stack' },
-    { name: 'MEDION Erazer', specs: 'Desktop PC', icon: 'i-heroicons-computer-desktop' },
+    { name: 'NVIDIA GeForce RTX 4060 Ti', specs: 'Graphics', icon: 'i-heroicons-sparkles' },
+    { name: '3TB NVMe SSD', specs: 'Crucial P310 + Samsung', icon: 'i-heroicons-server-stack' },
     { name: 'Ubuntu 26.04', specs: 'Operating System', icon: 'i-heroicons-heart' },
 
   ],
   displays: [
-    { name: 'Samsung Odyssey G9', specs: '49" Ultrawide', icon: 'i-heroicons-tv' },
-    { name: 'Lenovo 4K', specs: 'Secondary Display', icon: 'i-heroicons-tv' }
+    { name: 'Samsung CRG9', specs: '49" Dual QHD Ultrawide · 120 Hz', icon: 'i-heroicons-tv' },
+    { name: 'Samsung Odyssey G50F', specs: '27" QHD · 165 Hz', icon: 'i-heroicons-tv' },
+    { name: 'Lenovo D32u-40', specs: '31.5" 4K UHD', icon: 'i-heroicons-tv' }
   ],
   peripherals: [
-    { name: 'Keychron Q1 QMK', specs: 'Mechanical Keyboard', icon: 'i-heroicons-command-line' },
+    { name: 'Keychron Q1 Max', specs: 'Mechanical Keyboard (QMK)', icon: 'i-heroicons-command-line' },
     { name: 'Logitech MX Master 3S', specs: 'Mouse', icon: 'i-heroicons-cursor-arrow-rays' },
     { name: 'Logitech C922', specs: 'HD Webcam', icon: 'i-heroicons-video-camera' },
     { name: 'Logitech Astro A50 5th Gen', specs: 'Wireless Headset', icon: 'i-heroicons-speaker-wave' }
