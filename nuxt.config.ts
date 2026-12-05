@@ -21,6 +21,8 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
     ],
     defaultLocale: 'de',
+    // Needed for absolute alternate/og URLs; i18n warns on every request without it.
+    baseUrl: 'https://heuberger.dev',
     langDir: '../i18n/locales',
     strategy: 'no_prefix',
     detectBrowserLanguage: {
