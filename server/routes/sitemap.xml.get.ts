@@ -4,6 +4,10 @@
  * Only pages a person can open are listed. /cv.md and /llms.txt are for
  * machines and are reached through llms.txt and the footer, not through here:
  * a sitemap full of non-HTML entries just confuses crawlers.
+ *
+ * No <lastmod>: stamping every request with today's date is a value Google
+ * learns to distrust and then ignores for the whole site. Leaving it out is
+ * honest; add real per-page dates if they are ever tracked.
  */
 const SITE = 'https://heuberger.dev';
 
@@ -13,12 +17,9 @@ const PAGES = [
 ];
 
 export default defineEventHandler((event) => {
-  const lastmod = new Date().toISOString().slice(0, 10);
-
   const urls = PAGES.map(
     (page) => `  <url>
     <loc>${SITE}${page.path}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`,
