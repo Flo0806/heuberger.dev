@@ -1,6 +1,21 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const { data: stats } = await useGithubStats()
+const { data: npmStats } = useNpmStats()
+const { socials } = useAppConfig().site
+
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+
+// Each figure links to where it can be checked - a number without a source is just a claim.
+const figures = computed(() => [
+  { key: 'stars', value: stats.value.totalStars, href: socials.github },
+  {
+    key: 'nuxtPrs',
+    value: stats.value.mergedNuxtPrs,
+    href: 'https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AFlo0806+org%3Anuxt'
+  },
+  { key: 'downloads', value: npmStats.value.totalDownloads, href: socials.npm }
+].filter(figure => figure.value > 0))
 
 const getRepoKey = (name: string) => name.replace(/\./g, '-')
 </script>
@@ -10,19 +25,22 @@ const getRepoKey = (name: string) => name.replace(/\./g, '-')
     v-if="stats"
     class="glass rounded-2xl p-6 max-w-4xl mx-auto"
   >
-    <!-- Total Stars -->
-    <a
-      href="https://github.com/Flo0806"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="block text-center mb-4 group cursor-pointer"
-    >
-      <span class="text-zinc-500 dark:text-zinc-400 text-sm">{{ t('github.title') }}</span>
-      <div class="text-2xl font-bold mt-1 group-hover:text-orange-400 transition-colors">
-        <span >{{ stats.totalStars }}</span>
-        <span class="ml-1">{{ t('github.stars') }}</span>
-      </div>
-    </a>
+    <span class="block text-center text-zinc-500 dark:text-zinc-400 text-sm mb-3">{{ t('github.title') }}</span>
+    <div class="flex flex-wrap justify-center gap-x-10 gap-y-3 mb-5">
+      <a
+        v-for="figure in figures"
+        :key="figure.key"
+        :href="figure.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-center group"
+      >
+        <div class="text-2xl font-bold group-hover:text-orange-400 transition-colors">
+          {{ compact.format(figure.value) }}
+        </div>
+        <div class="text-xs text-zinc-500 dark:text-zinc-400">{{ t(`github.${figure.key}`) }}</div>
+      </a>
+    </div>
 
     <!-- Repo Badges -->
     <div class="flex flex-wrap justify-center gap-3">

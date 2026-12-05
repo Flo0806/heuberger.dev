@@ -1,5 +1,8 @@
 /**
- * How many npm packages are published under this maintainer.
+ * npm packages published under this maintainer and their downloads over the
+ * last month - per package for the project cards, summed for the site-wide
+ * "in use" figure. Fetched server-side so the numbers are in the SSR HTML that
+ * crawlers and LLMs read, not filled in later by the browser.
  *
  * A single `maintainer:` search covers the personal packages *and* every org
  * scope (@jasy, @jano-editor, @flumen-dev, ...) in one request, so no list of
@@ -16,6 +19,36 @@ interface NpmSearchResponse {
   objects: { package: { name: string } }[]
 }
 
+interface NpmDownloadsPoint {
+  downloads: number
+}
+
+/**
+ * One request per package: the bulk endpoint does not accept scoped names
+ * (@jasy/pdf, ...), which are most of the list.
+ */
+function lastMonthDownloads(name: string) {
+  return $fetch<NpmDownloadsPoint>(
+    `https://api.npmjs.org/downloads/point/last-month/${name}`,
+    { headers: { 'User-Agent': 'heuberger.dev' }, retry: 3, retryDelay: 2000 }
+  ).then(point => point.downloads)
+}
+
+/**
+ * npm answers 429 to a burst of ~27 parallel requests, so they go in small
+ * batches. Any package still failing fails the whole run on purpose: the
+ * cache then keeps serving the last complete result instead of caching a sum
+ * with holes in it for six hours.
+ */
+async function downloadsByPackage(packages: string[]) {
+  const BATCH = 4
+  const counts: number[] = []
+  for (let i = 0; i < packages.length; i += BATCH) {
+    counts.push(...await Promise.all(packages.slice(i, i + BATCH).map(lastMonthDownloads)))
+  }
+  return counts
+}
+
 export default defineCachedEventHandler(async () => {
   const result = await $fetch<NpmSearchResponse>(
     'https://registry.npmjs.org/-/v1/search',
@@ -25,15 +58,18 @@ export default defineCachedEventHandler(async () => {
     }
   ).catch(() => null)
 
-  if (!result) return { count: 0, packages: [] }
+  if (!result) return { count: 0, packages: [], downloads: {}, totalDownloads: 0 }
 
   const packages = result.objects.map(entry => entry.package.name).sort()
+  const counts = await downloadsByPackage(packages)
+  const downloads = Object.fromEntries(packages.map((name, i) => [name, counts[i]!]))
+  const totalDownloads = counts.reduce((sum, count) => sum + count, 0)
 
-  return { count: packages.length, packages }
+  return { count: packages.length, packages, downloads, totalDownloads }
 }, {
   // Publishing is not a per-minute event, so this is cached hard.
   maxAge: 60 * 60 * 6,
   // A whole day of stale-while-revalidate: yesterday's number beats none.
   staleMaxAge: 60 * 60 * 24,
-  name: 'npm-stats'
+  name: 'npm-stats-downloads'
 })

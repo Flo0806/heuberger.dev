@@ -9,39 +9,10 @@ const { data: githubStats } = useGithubStats()
 const starsOf = (fullName: string) =>
   githubStats.value?.repos.find(repo => repo.fullName === fullName)?.stars ?? 0
 
-// NPM downloads. Lazy and unawaited: these are decoration, and awaiting them
-// in setup made the eleven requests run one after another and held up the
-// whole page until the last one landed. Now they all fly at once and fill in.
-const npmVueData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/vorm-vue',
-  { key: 'npm-vorm-vue', server: false, default: () => ({ downloads: 0 }) }
-).data
-const npmNuxtData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/vorm-nuxt',
-  { key: 'npm-vorm-nuxt', server: false, default: () => ({ downloads: 0 }) }
-).data
-const npmJanoData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/@jano-editor/editor',
-  { key: 'npm-jano', server: false, default: () => ({ downloads: 0 }) }
-).data
-const npmFreeformData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/nuxt-freeform',
-  { key: 'npm-freeform', server: false, default: () => ({ downloads: 0 }) }
-).data
-const npmSpyglassData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/nuxt-spyglass',
-  { key: 'npm-spyglass', server: false, default: () => ({ downloads: 0 }) }
-).data
-const npmPigeonData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/nuxt-pigeon',
-  { key: 'npm-pigeon', server: false, default: () => ({ downloads: 0 }) }
-).data
-// The monorepo publishes five scoped packages; @jasy/pdf is the flagship and
-// stands in for the project's reach on the card.
-const npmJasyData = useLazyFetch<{ downloads: number }>(
-  'https://api.npmjs.org/downloads/point/last-month/@jasy/pdf',
-  { key: 'npm-jasy-pdf', server: false, default: () => ({ downloads: 0 }) }
-).data
+// Monthly downloads come with the SSR payload from our cached endpoint, so
+// crawlers see them too - see useNpmStats().
+const { data: npmStats } = useNpmStats()
+const downloadsOf = (name: string) => npmStats.value.downloads[name] ?? 0
 
 const formatNumber = (num: number) => {
   if (num >= 1000) return `${(num / 1000).toFixed(1)}k`
@@ -59,7 +30,7 @@ const projects = computed(() => [
     linkType: 'website',
     github: 'https://github.com/jano-editor/jano',
     stars: starsOf('jano-editor/jano'),
-    downloads: npmJanoData.value?.downloads || 0,
+    downloads: downloadsOf('@jano-editor/editor'),
     badges: [
       { label: 'Terminal Editor', icon: 'i-heroicons-command-line', bg: 'bg-purple-500/10', border: 'border-purple-500/20', text: 'text-purple-400' },
       { label: 'Node.js', icon: 'i-simple-icons-nodedotjs', bg: 'bg-green-500/10', border: 'border-green-500/20', text: 'text-green-400' },
@@ -91,7 +62,7 @@ const projects = computed(() => [
     linkType: 'website',
     github: 'https://github.com/jasy-pdf/jasy',
     stars: starsOf('jasy-pdf/jasy'),
-    downloads: npmJasyData.value?.downloads || 0,
+    downloads: downloadsOf('@jasy/pdf'),
     badges: [
       { label: 'ZUGFeRD / XRechnung', icon: 'i-heroicons-document-check', bg: 'bg-rose-500/10', border: 'border-rose-500/20', text: 'text-rose-400' },
       { label: 'CLI', icon: 'i-heroicons-command-line', bg: 'bg-zinc-500/10', border: 'border-zinc-500/20', text: 'text-zinc-400' },
@@ -107,7 +78,7 @@ const projects = computed(() => [
     linkType: 'npm',
     github: 'https://github.com/Flo0806/nuxt-pigeon',
     stars: starsOf('Flo0806/nuxt-pigeon'),
-    downloads: npmPigeonData.value?.downloads || 0,
+    downloads: downloadsOf('nuxt-pigeon'),
     badges: [
       { label: 'Nuxt Module', icon: 'i-simple-icons-nuxtdotjs', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400' },
       { label: 'Messaging', icon: 'i-heroicons-chat-bubble-left-right', bg: 'bg-sky-500/10', border: 'border-sky-500/20', text: 'text-sky-400' },
@@ -124,7 +95,7 @@ const projects = computed(() => [
     linkType: 'npm',
     github: 'https://github.com/Flo0806/nuxt-freeform',
     stars: starsOf('Flo0806/nuxt-freeform'),
-    downloads: npmFreeformData.value?.downloads || 0,
+    downloads: downloadsOf('nuxt-freeform'),
     badges: []
   },
   {
@@ -136,7 +107,7 @@ const projects = computed(() => [
     linkType: 'npm',
     github: 'https://github.com/Flo0806/nuxt-spyglass',
     stars: starsOf('Flo0806/nuxt-spyglass'),
-    downloads: npmSpyglassData.value?.downloads || 0,
+    downloads: downloadsOf('nuxt-spyglass'),
     badges: [
       { label: 'Nuxt Module', icon: 'i-simple-icons-nuxtdotjs', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400' },
       { label: 'MCP', icon: 'i-heroicons-cpu-chip', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', text: 'text-cyan-400' },
@@ -152,7 +123,7 @@ const projects = computed(() => [
     linkType: 'npm',
     github: 'https://github.com/Flo0806/vorm',
     stars: starsOf('Flo0806/vorm'),
-    downloads: npmVueData.value?.downloads || 0,
+    downloads: downloadsOf('vorm-vue'),
     badges: []
   },
   {
@@ -164,7 +135,7 @@ const projects = computed(() => [
     linkType: 'npm',
     github: 'https://github.com/Flo0806/vorm',
     stars: starsOf('Flo0806/vorm'),
-    downloads: npmNuxtData.value?.downloads || 0,
+    downloads: downloadsOf('vorm-nuxt'),
     badges: []
   },
   {

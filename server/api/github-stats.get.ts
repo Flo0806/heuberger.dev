@@ -20,21 +20,28 @@ const FEATURED_REPOS = [
   'Flo0806/nuxt-pigeon'
 ]
 
+/** Merged pull requests into the nuxt org - the proof behind "Nuxt contributor". */
+const NUXT_PRS_QUERY = 'is:pr is:merged author:Flo0806 org:nuxt'
+
 export default defineCachedEventHandler(async () => {
   const config = useRuntimeConfig()
+  const headers = {
+    Authorization: `Bearer ${config.githubToken}`,
+    Accept: 'application/vnd.github.v3+json',
+    'User-Agent': 'heuberger.dev'
+  }
 
   const repoPromises = FEATURED_REPOS.map(repo =>
-    $fetch<GitHubRepo>(
-      `https://api.github.com/repos/${repo}`,
-      {
-        headers: {
-          Authorization: `Bearer ${config.githubToken}`,
-          Accept: 'application/vnd.github.v3+json',
-          'User-Agent': 'heuberger.dev'
-        }
-      }
-    ).catch(() => null)
+    $fetch<GitHubRepo>(`https://api.github.com/repos/${repo}`, { headers }).catch(() => null)
   )
+
+  // Only the count is needed, so one result per page keeps the response tiny.
+  const nuxtPrsPromise = $fetch<{ total_count: number }>('https://api.github.com/search/issues', {
+    headers,
+    query: { q: NUXT_PRS_QUERY, per_page: 1 }
+  })
+    .then(result => result.total_count)
+    .catch(() => 0)
 
   const repos = (await Promise.all(repoPromises)).filter((repo): repo is GitHubRepo => repo !== null)
 
@@ -42,9 +49,11 @@ export default defineCachedEventHandler(async () => {
   repos.sort((a, b) => b.stargazers_count - a.stargazers_count)
 
   const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0)
+  const mergedNuxtPrs = await nuxtPrsPromise
 
   return {
     totalStars,
+    mergedNuxtPrs,
     repos: repos.map(repo => ({
       name: repo.name,
       fullName: repo.full_name,
@@ -57,5 +66,5 @@ export default defineCachedEventHandler(async () => {
 }, {
   maxAge: 60 * 5, // 5 minutes
   staleMaxAge: 60 * 60, // 1 hour stale-while-revalidate
-  name: 'github-stats'
+  name: 'github-stats-prs'
 })

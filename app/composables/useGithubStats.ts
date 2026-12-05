@@ -22,12 +22,14 @@ export interface GithubRepoStat {
 
 export interface GithubStats {
   totalStars: number
+  /** Merged pull requests into the nuxt GitHub org. */
+  mergedNuxtPrs: number
   repos: GithubRepoStat[]
 }
 
 export function useGithubStats() {
   return useFetch<GithubStats>('/api/github-stats', {
     key: 'github-stats',
-    default: (): GithubStats => ({ totalStars: 0, repos: [] })
+    default: (): GithubStats => ({ totalStars: 0, mergedNuxtPrs: 0, repos: [] })
   })
 }

@@ -122,7 +122,9 @@
   },
   "github": {
     "title": "Open Source Contributions",
-    "stars": "Stars",
+    "stars": "GitHub stars",
+    "nuxtPrs": "merged PRs in Nuxt",
+    "downloads": "npm downloads a month",
     "repos": {
       "jano": "Modern terminal editor with plugin support",
       "dm-hero": "Campaign management for Dungeon Masters",
