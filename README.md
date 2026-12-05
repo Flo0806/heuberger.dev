@@ -54,7 +54,7 @@ pnpm preview
 ## Connect
 
 [![GitHub](https://img.shields.io/badge/GitHub-Flo0806-181717?style=flat-square&logo=github)](https://github.com/Flo0806)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Florian_Heuberger-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/florian-heuberger-93700b166/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Florian_Heuberger-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/flo-heuberger/)
 [![Email](https://img.shields.io/badge/Email-fh@flogersoft.de-EA4335?style=flat-square&logo=gmail)](mailto:fh@flogersoft.de)
 
 ---

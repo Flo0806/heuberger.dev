@@ -33,7 +33,7 @@ export default defineAppConfig({
     ogImage: '/img/og-image.jpg',
     socials: {
       github: 'https://github.com/Flo0806',
-      linkedin: 'https://www.linkedin.com/in/florian-heuberger-93700b166/',
+      linkedin: 'https://www.linkedin.com/in/flo-heuberger/',
     },
     email: 'fh@flogersoft.de',
   },

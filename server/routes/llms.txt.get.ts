@@ -19,6 +19,6 @@ export default defineEventHandler((event) => {
 
 - [GitHub](https://github.com/Flo0806)
 - [npm](https://www.npmjs.com/~flogersoft)
-- [LinkedIn](https://www.linkedin.com/in/florian-heuberger-93700b166/)
+- [LinkedIn](https://www.linkedin.com/in/flo-heuberger/)
 `;
 });

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const route = useRoute()
+const appConfig = useAppConfig()
 
 const emit = defineEmits<{
   toggleLocale: []
@@ -106,7 +107,7 @@ const scrollTo = (href: string) => {
 
         <!-- LinkedIn -->
         <UButton
-          to="https://www.linkedin.com/in/florian-heuberger-93700b166/"
+          :to="appConfig.site.socials.linkedin"
           target="_blank"
           variant="ghost"
           color="neutral"
