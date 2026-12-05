@@ -10,7 +10,7 @@ useCardReveal()
 
 // Without JS nothing ever adds .card-in, so undo the hidden state.
 useHead({
-  noscript: [{ children: 'main section .glass{opacity:1;transform:none}' }]
+  noscript: [{ innerHTML: '<style>main section .glass{opacity:1;transform:none}</style>' }]
 })
 
 const toggleLocale = () => {
